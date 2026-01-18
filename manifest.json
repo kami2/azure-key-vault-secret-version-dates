@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Azure Key Vault Secret Version Dates",
+  "version": "1.6",
+  "description": "Displays creation dates for Azure Key Vault secret versions directly in the list view.",
+  "permissions": [
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "dist/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dist/index.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
